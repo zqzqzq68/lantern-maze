@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sunken Lantern — a maze of fog, keys and dwindling oil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="flame">&#x1F525;</span> THE SUNKEN LANTERN</div>
+    <div class="stat"><label>LEVEL</label><b id="hud-level">1 / 6</b></div>
+    <div class="stat"><label>TIME</label><b id="hud-time">0:00.0</b></div>
+    <div class="stat"><label>STEPS</label><b id="hud-steps">0</b></div>
+    <div class="stat"><label>KEYS</label><b id="hud-keys">&#x1F511; 0/1</b></div>
+    <div class="stat wide"><label>LANTERN OIL</label>
+      <div id="oilbar"><div id="oilfill"></div></div>
+    </div>
+    <div class="stat"><label>TOOLS</label><b id="hud-tools">&#x2728;3 &#x26CF;2</b></div>
+    <div class="stat"><label>SCORE</label><b id="hud-score">0</b></div>
+    <button id="btn-pause" title="Pause (P)">&#10073;&#10073;</button>
+    <button id="btn-sound" title="Sound (M)">&#128266;</button>
+    <button id="btn-restart" title="Restart level (R)">&#8635;</button>
+  </header>
+  <main>
+    <section id="stage">
+      <canvas id="game" width="920" height="640"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="toast" class="hidden"></div>
+    </section>
+    <aside id="side">
+      <h2>MAP <span id="map-pct">0% charted</span></h2>
+      <canvas id="minimap" width="300" height="300"></canvas>
+      <div id="legend">
+        <div><i class="dot you"></i>You</div>
+        <div><i class="dot exit"></i>Exit gate</div>
+        <div><i class="dot key"></i>Ember key</div>
+        <div><i class="dot oil"></i>Oil flask</div>
+        <div><i class="dot wisp"></i>Gloom wisp</div>
+        <div><i class="dot chalk"></i>Chalk mark</div>
+      </div>
+      <h2>HOW TO PLAY</h2>
+      <ul id="controls">
+        <li><b>WASD / arrows</b> move &middot; <b>Shift</b> sprint</li>
+        <li><b>Click</b> a corridor to walk there</li>
+        <li><b>C</b> chalk mark &middot; <b>F</b> flare (reveals map)</li>
+        <li><b>B</b> break a cracked wall you face</li>
+        <li><b>P</b> pause &middot; <b>R</b> restart &middot; <b>M</b> mute</li>
+      </ul>
+      <p id="objective">Find every ember key, then reach the glowing exit gate before your lantern oil runs dry. The map fills in as you explore.</p>
+    </aside>
+  </main>
+  <footer id="ticker">Level 1 &mdash; The Shallows. A small maze, one key, plenty of oil.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
